@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_conta_db
+    restart: always
+    ports:
+      - "5410:5432"
+    environment:
+      POSTGRES_USER: digouser
+      POSTGRES_PASSWORD: digopass
+      POSTGRES_DB: digodb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: digo_conta_app
+    restart: always
+    ports:
+      - "5411:3000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
